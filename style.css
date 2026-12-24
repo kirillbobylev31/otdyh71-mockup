@@ -329,3 +329,101 @@ footer.site img.logo { width: 120px; }
 .vswitch a { padding: 4px 12px; }
 .vs-close { width: 26px; height: 26px; font-size: 18px; }
 @media (max-width: 760px) { .vswitch { position: static; right: auto; bottom: auto; padding: 4px 6px; } .vswitch a { padding: 4px 10px; } }
+
+/* ===== меню со всеми пунктами сайта ===== */
+nav.main ul, .mobile-nav ul { list-style: none; margin: 0; padding: 0; }
+nav.main .lvl1 { display: flex; align-items: center; }
+nav.main li { position: relative; }
+nav.main .lvl1 > li { display: flex; align-items: center; }
+nav.main .lvl1 > li > a { display: inline-flex; align-items: center; }
+nav.main .sub-toggle { border: 0; background: none; padding: 6px 2px 6px 5px; margin: 0; cursor: pointer; color: inherit; display: inline-flex; align-items: center; }
+nav.main .chev { transition: transform .15s; opacity: .7; }
+nav.main .lvl2 .sub-toggle .chev, nav.main .lvl3 .sub-toggle .chev { transform: rotate(-90deg); }
+nav.main .lvl2, nav.main .lvl3, nav.main .lvl4 {
+  display: none; position: absolute; z-index: 40; min-width: 260px; max-width: 380px; padding: 8px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 36px rgba(31,42,20,.16); }
+nav.main .lvl2 { top: 100%; left: -12px; margin-top: 6px; }
+nav.main .lvl1 > li:last-child .lvl2, nav.main .lvl1 > li:nth-last-child(2) .lvl2 { left: auto; right: -12px; }
+nav.main .lvl3, nav.main .lvl4 { top: -9px; left: 100%; margin-left: 6px; }
+nav.main .lvl2 li, nav.main .lvl3 li, nav.main .lvl4 li { display: flex; align-items: center; flex-wrap: wrap; }
+nav.main .lvl2 li > a, nav.main .lvl3 li > a, nav.main .lvl4 li > a {
+  flex: 1 1 auto; min-width: 0; white-space: normal; padding: 9px 10px; border: 0; border-radius: 9px; font-size: 15px; line-height: 1.35; }
+nav.main .lvl2 li > a:hover, nav.main .lvl3 li > a:hover, nav.main .lvl4 li > a:hover { background: var(--tint-olive); border: 0; }
+nav.main .lvl2 .sub-toggle, nav.main .lvl3 .sub-toggle { flex: 0 0 auto; padding: 8px; }
+nav.main li:hover > ul, nav.main li:focus-within > ul, nav.main li.open > ul { display: block; }
+nav.main li:hover > .sub-toggle .chev, nav.main li.open > .sub-toggle .chev { opacity: 1; }
+nav.main .lvl1 > li:hover > .sub-toggle .chev, nav.main .lvl1 > li.open > .sub-toggle .chev { transform: rotate(180deg); }
+/* flyouts that would go off the right edge open to the left */
+nav.main .lvl3.flip, nav.main .lvl4.flip { left: auto; right: 100%; margin-left: 0; margin-right: 6px; }
+
+/* бургер → крестик */
+.menu-btn span, .menu-btn::before, .menu-btn::after { transition: transform .2s, opacity .2s, top .2s; }
+.menu-btn.is-open::before { top: 50% !important; margin-top: -1px; transform: rotate(45deg); }
+.menu-btn.is-open::after { top: 50% !important; margin-top: -1px; transform: rotate(-45deg); }
+.menu-btn.is-open span { opacity: 0; }
+
+@media (min-width: 981px) {
+  /* ПК: шапка во всю ширину с боковыми отступами */
+  .h1 .wrap.navrow { width: calc(100% - 64px); }
+  .h2 .wrap.h2row { width: calc(100% - 64px); }
+  .h1 .brandband { }
+  .h1 nav.main .lvl1 { gap: 4px; }
+  .h1 .navrow { justify-content: space-between; }
+}
+
+/* мобильное меню */
+@media (max-width: 980px) {
+  .mobile-nav.open { display: block; padding: 0; border-top: 1px solid var(--line); background: #fff;
+    max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .mnav-inner { padding: 6px 20px 22px; }
+  .mobile-nav .m-list li { border-bottom: 1px solid var(--line); }
+  .mobile-nav .m-list li:last-child { border-bottom: 0; }
+  .mobile-nav .m-list a, .mobile-nav .m-label {
+    display: block; width: 100%; padding: 13px 0; font-size: 17px; line-height: 1.35; border: 0; background: none; color: var(--ink);
+    text-align: left; font-family: inherit; cursor: pointer; }
+  .mobile-nav .lvl1 > li > a, .mobile-nav .lvl1 > .m-row > a, .mobile-nav .lvl1 > .m-parent > .m-row > .m-label { font-weight: 500; }
+  .mobile-nav .m-row { display: flex; align-items: center; gap: 8px; }
+  .mobile-nav .m-row > a, .mobile-nav .m-row > .m-label { flex: 1 1 auto; min-width: 0; }
+  .mobile-nav .m-toggle { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--tint-olive); color: var(--dark); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .mobile-nav .m-toggle .chev { width: 14px; height: 10px; transition: transform .2s; }
+  .mobile-nav li.open > .m-row > .m-toggle { background: var(--yellow); }
+  .mobile-nav li.open > .m-row > .m-toggle .chev { transform: rotate(180deg); }
+  .mobile-nav li.m-parent > .m-list { display: none; }
+  .mobile-nav li.m-parent.open > .m-list { display: block; }
+  .mobile-nav .lvl2 { padding-left: 14px; border-left: 2px solid var(--tint-olive); margin: 0 0 8px; }
+  .mobile-nav .lvl3 { padding-left: 12px; border-left: 2px solid var(--tint-sand); margin: 0 0 6px; }
+  .mobile-nav .lvl4 { padding-left: 12px; border-left: 2px solid var(--tint-blue); margin: 0 0 6px; }
+  .mobile-nav .lvl2 a, .mobile-nav .lvl2 .m-label, .mobile-nav .lvl3 a, .mobile-nav .lvl3 .m-label, .mobile-nav .lvl4 a { font-size: 16px; padding: 11px 0; }
+  .mobile-nav .lvl3 a, .mobile-nav .lvl4 a, .mobile-nav .lvl3 .m-label { font-size: 15px; }
+  .mnav-foot { display: grid; gap: 10px; padding-top: 16px; margin-top: 4px; border-top: 2px solid var(--line); }
+  .mobile-nav .mnav-foot .mnav-phone { font-weight: 500; font-size: 17px; padding: 4px 0; border: 0; }
+  .mobile-nav .mnav-foot .btn { margin-top: 6px; border: 0; }
+}
+
+/* Вариант 2 на ПК: все пункты меню — отдельной строкой под логотипами */
+@media (min-width: 981px) {
+  .h2 .wrap.h2row { flex-wrap: wrap; height: auto; padding: 10px 0 0; row-gap: 0; }
+  .h2 nav.main { order: 5; flex: 0 0 100%; margin: 4px 0 0; border-top: 1px solid var(--line); justify-content: center; }
+  .h2 nav.main .lvl1 { justify-content: center; gap: 6px; }
+  .h2 nav.main .lvl1 > li > a { padding: 11px 0; }
+  .h2 .header-actions { margin-left: auto; }
+  .h2 .header-actions .phone { display: block; }
+  .h2 .header-actions .btn-yellow { display: inline-flex; }
+  .h2 .header-actions .call-btn { display: none; }
+}
+
+/* Вариант 1 на ноутбуках: меню переносится на свою строку, если не помещается рядом с телефонами */
+@media (min-width: 981px) {
+  .h1 .navrow { flex-wrap: wrap; row-gap: 0; padding: 4px 0; }
+  .h1 nav.main { flex: 1 1 auto; }
+  .h1 nav.main .lvl1 { flex-wrap: wrap; }
+}
+@media (max-width: 1400px) and (min-width: 981px) {
+  .h1 nav.main { order: 5; flex: 0 0 100%; border-top: 1px solid var(--line); margin-top: 4px; }
+  .h1 nav.main .lvl1 { justify-content: center; }
+  .h1 .header-actions { margin-left: auto; }
+}
+@media (max-width: 1060px) and (min-width: 981px) {
+  .h2 nav.main .lvl1 > li > a { font-size: 14px; }
+  .h2 nav.main .lvl1 { gap: 0; }
+}
