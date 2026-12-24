@@ -552,3 +552,18 @@ body.lb-open { overflow: hidden; }
   .lb-next { right: 24px; }
   .lb-fig img { max-height: calc(100vh - 190px); }
 }
+
+/* ===== подвал на мобилке: компактная сетка в 2 столбца ===== */
+@media (max-width: 767px) {
+  footer.site { padding: 36px 0 24px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 24px 20px; align-items: start; }
+  .foot-grid > div:first-child { grid-column: 1 / -1; }
+  .foot-grid > div:nth-child(4) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; align-items: start; }
+  .foot-grid > div:nth-child(4) .foot-title { grid-column: 1 / -1; }
+  .foot-grid > div:nth-child(4) p { margin: 0; }
+  footer.site img.logo { width: 112px; background: rgba(255,255,255,.94); border-radius: 16px; padding: 8px 12px; box-sizing: content-box; }
+  .foot-title { margin-bottom: 10px; }
+  footer.site li { margin-bottom: 6px; }
+  footer.site p, footer.site li { font-size: 15px; line-height: 1.45; }
+  .copy { margin-top: 26px; padding-top: 16px; gap: 4px 20px; font-size: 13px; line-height: 1.45; }
+}
