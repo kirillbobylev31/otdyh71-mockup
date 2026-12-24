@@ -581,3 +581,6 @@ body.lb-open { overflow: hidden; }
   header.top.h2 { position: -webkit-sticky; position: sticky; top: 0; z-index: 60; transition: box-shadow .2s; }
   header.top.h2.is-stuck { box-shadow: 0 4px 16px rgba(31,42,20,.14); }
 }
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 76px; }
