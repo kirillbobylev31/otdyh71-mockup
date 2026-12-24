@@ -411,5 +411,34 @@
   }
 })();
 </script>
+<script id="sticky-menu-js">
+(function(){
+  var mq=window.matchMedia('(max-width: 980px)');
+  var bar=document.querySelector('.h1 .navbar')||document.querySelector('.h2 .header-actions');
+  var brand=document.querySelector('.h1 .brandband')||document.querySelector('.h2 .h2brand');
+  var mnav=document.getElementById('mnav');
+  if(!bar||!brand) return;
+  function upd(){
+    var stuck=mq.matches && brand.getBoundingClientRect().bottom<=0.5 && window.scrollY>0;
+    bar.classList.toggle('is-stuck', stuck);
+    if(brand.classList.contains('h2brand')) document.documentElement.style.setProperty('--h2brand-w', brand.getBoundingClientRect().width+'px');
+  }
+  function menu(){ if(bar.classList.contains('header-actions')) bar.classList.toggle('mnav-shown', mnav.classList.contains('open')); }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  if(mnav) new MutationObserver(menu).observe(mnav,{attributes:true,attributeFilter:['class']});
+  upd(); menu();
+  // открытие меню не должно сдвигать прокрутку страницы (scroll anchoring)
+  var burger=document.querySelector('.menu-btn'), savedY=null;
+  if(burger && mnav){
+    burger.addEventListener('pointerdown', function(){ savedY=window.scrollY; }, true);
+    burger.addEventListener('click', function(){
+      if(!mq.matches || savedY===null) return;
+      var y=savedY; window.scrollTo(0,y);
+      requestAnimationFrame(function(){ if(Math.round(window.scrollY)!==Math.round(y)) window.scrollTo(0,y); upd(); });
+    });
+  }
+})();
+</script>
 </body>
 </html>
