@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="vswitch" id="vswitch" role="navigation" aria-label="Варианты шапки">
+  <span class="vs-label">Шапка:</span>
+  <a href="./" aria-current="page">Вариант 1</a>
+  <a href="v2.html">Вариант 2</a>
+  <button class="vs-close" type="button" aria-label="Скрыть переключатель" onclick="document.getElementById('vswitch').hidden=true">×</button>
+</div>
 <header class="top h1">
   <div class="brandband">
     <a class="pill pill-soln" href="./" aria-label="Центр отдыха «Солнечный»"><img src="logo-soln-pill.png" alt="Центр отдыха «Солнечный»" width="600" height="269"></a>
@@ -186,11 +192,5 @@
     <div class="copy"><span>© 2026 ООО «Отдых-71»</span><span>Член Союза «Тульская торгово-промышленная палата»</span><span>Член профсоюза работников образования и науки Российской Федерации</span></div>
   </div>
 </footer>
-<div class="vswitch" id="vswitch" role="navigation" aria-label="Варианты шапки">
-  <span class="vs-label">Шапка:</span>
-  <a href="./" aria-current="page">Вариант 1</a>
-  <a href="v2.html">Вариант 2</a>
-  <button class="vs-close" type="button" aria-label="Скрыть переключатель" onclick="document.getElementById('vswitch').hidden=true">×</button>
-</div>
 </body>
 </html>

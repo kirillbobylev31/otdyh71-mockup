@@ -324,3 +324,8 @@ footer.site img.logo { width: 120px; }
 /* switcher: right side, не перекрывает кнопки первого экрана */
 .vswitch { left: auto; right: 14px; bottom: 14px; transform: none; }
 @media (max-width: 760px) { .vswitch { right: 8px; bottom: 8px; padding: 4px 4px 4px 10px; gap: 4px; } .vswitch a { padding: 6px 10px; } }
+/* переключатель — узкая полоска над шапкой, ничего не перекрывает */
+.vswitch { position: static; transform: none; left: auto; right: auto; bottom: auto; justify-content: center; border-radius: 0; box-shadow: none; padding: 5px 8px; background: #1f2a14; }
+.vswitch a { padding: 4px 12px; }
+.vs-close { width: 26px; height: 26px; font-size: 18px; }
+@media (max-width: 760px) { .vswitch { position: static; right: auto; bottom: auto; padding: 4px 6px; } .vswitch a { padding: 4px 10px; } }
